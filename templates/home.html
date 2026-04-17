@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Home | Bloggy{% endblock %}
+{% block content %}
+  <section class="feed">
+    {% if posts %}
+      {% for post in posts %}
+        <article class="post">
+          {% if post.title %}
+            <h2>{{ post.title }}</h2>
+          {% endif %}
+          <p class="post-content">{{ post.content }}</p>
+
+          {% if post.media_path and post.media_type == 'image' %}
+            <img src="{{ url_for('uploaded_file', filename=post.media_path) }}" alt="Post media" loading="lazy" />
+          {% elif post.media_path and post.media_type == 'video' %}
+            <video controls preload="metadata">
+              <source src="{{ url_for('uploaded_file', filename=post.media_path) }}" />
+              Your browser does not support video playback.
+            </video>
+          {% endif %}
+
+          <time datetime="{{ post.created_at.isoformat() }}">{{ post.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</time>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="empty">No posts yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}
